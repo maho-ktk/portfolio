@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ===== ページタイトルを変更してください ===== -->
+  <title>My Portfolio | やさしい在宅ワーク</title>
+
+  <style>
+    /* ============================================================
+       🎨 カラーテーマ（ここを変えると全体の色が変わります）
+    ============================================================ */
+    :root {
+      --cream:      #fdf8f2;       /* 背景色（クリーム） */
+      --warm-white: #fffcf7;       /* カード背景 */
+      --sand:       #e8ddd0;       /* ボーダー・区切り線 */
+      --mocha:      #8b6f5e;       /* メインアクセントカラー */
+      --mocha-dark: #6b5248;       /* ホバー時の濃い色 */
+      --mocha-light:#f5ede6;       /* 薄いアクセント背景 */
+      --text-main:  #3d2e28;       /* メインテキスト */
+      --text-sub:   #7a6458;       /* サブテキスト */
+      --text-light: #a8948a;       /* 薄いテキスト */
+      --green-soft: #8faa8a;       /* セカンダリアクセント（グリーン） */
+      --green-light:#eef3ed;       /* 薄いグリーン背景 */
+    }
+
+    /* ============================================================
+       🔡 ベーススタイル
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;      /* なめらかなスクロール */
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-main);
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+                   'Yu Gothic Medium', 'YuGothic', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ============================================================
+       📐 共通レイアウト
+    ============================================================ */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section:nth-child(even) {
+      background-color: var(--warm-white);
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--mocha-dark);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 1.2em;
+      background: var(--mocha);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .section-subtitle {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      margin-bottom: 48px;
+      padding-left: 18px;
+    }
+
+    /* ============================================================
+       🧭 ナビゲーション
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(253, 248, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 2px 20px rgba(139, 111, 94, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== ロゴ（名前などに変えてください） ===== */
+    .nav-logo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--mocha-dark);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-logo span {
+      color: var(--mocha);
+    }
+
+    /* PC用メニュー */
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--mocha);
+      transition: width 0.25s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--mocha);
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    /* ハンバーガーボタン（スマホ用） */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--mocha-dark);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ハンバーガー × の形 */
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* スマホ用ドロワーメニュー */
+    .drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      background: rgba(253, 248, 242, 0.97);
+      border-bottom: 1px solid var(--sand);
+      z-index: 999;
+      padding: 20px 24px 28px;
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer a {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       🌸 ヒーロー（トップのメインビジュアル）
+    ============================================================ */
+    .hero {
+      padding-top: 120px;
+      padding-bottom: 80px;
+      background: linear-gradient(160deg, var(--mocha-light) 0%, var(--cream) 60%);
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 背景の装飾円 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sand) 0%, transparent 70%);
+      opacity: 0.5;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--green-light) 0%, transparent 70%);
+      opacity: 0.6;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== キャッチコピー（変更してください） ===== */
+    .hero-catch {
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      color: var(--mocha);
+      letter-spacing: 0.15em;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    /* ===== メインタイトル（変更してください） ===== */
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--mocha);
+    }
+
+    /* ===== サブコピー（変更してください） ===== */
+    .hero-desc {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--text-sub);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: var(--mocha);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 18px rgba(139, 111, 94, 0.3);
+    }
+
+    .hero-btn:hover {
+      background: var(--mocha-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 111, 94, 0.35);
+    }
+
+    /* ============================================================
+       👤 自己紹介セクション
+    ============================================================ */
+    .about-card {
+      background: var(--warm-white);
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* プロフィール画像 */
+    .about-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--mocha-light);
+      border: 3px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* ===== 名前（変更してください） ===== */
+    .about-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .about-role {
+      font-size: 0.85rem;
+      color: var(--mocha);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    /* ===== 自己紹介文（変更してください） ===== */
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      background: var(--mocha-light);
+      color: var(--mocha-dark);
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .tag.green {
+      background: var(--green-light);
+      color: #4a6b47;
+    }
+
+    /* ============================================================
+       💼 できることセクション
+    ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--warm-white);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(139, 111, 94, 0.12);
+      border-color: var(--mocha);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       🏆 実績セクション
+    ============================================================ */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--warm-white);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(139, 111, 94, 0.12);
+    }
+
+    /* 実績カードの上部カラーバー */
+    .work-thumb {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+    }
+
+    .work-body {
+      padding: 20px;
+    }
+
+    .work-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--mocha);
+      margin-bottom: 6px;
+    }
+
+    .work-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .work-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       💴 料金目安セクション
+    ============================================================ */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--warm-white);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(139, 111, 94, 0.12);
+    }
+
+    /* おすすめカード（ハイライト） */
+    .price-card.featured {
+      border-color: var(--mocha);
+      position: relative;
+    }
+
+    .price-card.featured::before {
+      content: 'おすすめ';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--mocha);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 14px;
+      border-radius: 100px;
+    }
+
+    .price-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .price-service {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .price-amount {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--mocha-dark);
+    }
+
+    .price-amount small {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-sub);
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .price-notice {
+      margin-top: 32px;
+      background: var(--mocha-light);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       ✉️ お問い合わせセクション
+    ============================================================ */
+    .contact-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-intro {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    /* フォームのスタイル */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .form-label .req {
+      color: var(--mocha);
+      margin-left: 4px;
+      font-size: 0.78rem;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      background: var(--warm-white);
+      border: 1.5px solid var(--sand);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--mocha);
+      box-shadow: 0 0 0 3px rgba(139, 111, 94, 0.12);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    /* 送信ボタン */
+    .submit-btn {
+      display: block;
+      width: 100%;
+      background: var(--mocha);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 18px rgba(139, 111, 94, 0.3);
+      font-family: inherit;
+    }
+
+    .submit-btn:hover {
+      background: var(--mocha-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 111, 94, 0.35);
+    }
+
+    /* 送信完了メッセージ（JavaScript で表示） */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      background: var(--green-light);
+      border-radius: 16px;
+      border: 1px solid #c8ddc5;
+      color: #3a5e37;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    /* ============================================================
+       🦶 フッター
+    ============================================================ */
+    .footer {
+      background: var(--text-main);
+      color: var(--text-light);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 8px;
+    }
+
+    /* ============================================================
+       📱 レスポンシブ（タブレット・スマホ対応）
+    ============================================================ */
+    @media (max-width: 768px) {
+      /* ナビメニューを隠してハンバーガーを表示 */
+      .nav-menu {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+
+      /* 自己紹介カードを縦並びに */
+      .about-card {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+        text-align: center;
+      }
+
+      .about-avatar {
+        margin: 0 auto;
+      }
+
+      .about-tags {
+        justify-content: center;
+      }
+
+      /* セクションの余白を縮小 */
+      .section {
+        padding: 60px 0;
+      }
+
+      /* グリッドを1列に */
+      .skills-grid,
+      .works-grid,
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding-top: 100px;
+      }
+    }
+
+    /* ============================================================
+       ✨ フェードインアニメーション
+    ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       🖼️ ライトボックス（デザイン作品の拡大表示）
+    ============================================================ */
+
+    /* デザイン実績カードのサムネイルをクリック可能に */
+    .work-thumb.clickable {
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ホバー時に「拡大」アイコンをオーバーレイ表示 */
+    .work-thumb.clickable::after {
+      content: '🔍 クリックで拡大';
+      position: absolute;
+      inset: 0;
+      background: rgba(139, 111, 94, 0.55);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .work-thumb.clickable:hover::after {
+      opacity: 1;
+    }
+
+    /* 暗い背景（オーバーレイ） */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 15, 0.88);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      animation: lbFadeIn 0.25s ease;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    @keyframes lbFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* 画像を囲むボックス */
+    .lightbox-box {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      animation: lbSlideUp 0.28s ease;
+    }
+
+    @keyframes lbSlideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    /* 拡大画像 */
+    .lightbox-img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    /* キャプション（作品タイトル） */
+    .lightbox-caption {
+      text-align: center;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      margin-top: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ✕ 閉じるボタン */
+    .lightbox-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      opacity: 0.8;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+      transform: rotate(90deg);
+    }
+
+    /* 前後ナビボタン */
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-prev { left: -56px; }
+    .lightbox-next { right: -56px; }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(255,255,255,0.28);
+    }
+
+    /* スマホでは前後ボタンを下に配置 */
+    @media (max-width: 640px) {
+      .lightbox-prev,
+      .lightbox-next {
+        top: auto;
+        bottom: -56px;
+        transform: none;
+      }
+      .lightbox-prev { left: calc(50% - 56px); }
+      .lightbox-next { right: calc(50% - 56px); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       🧭 ナビゲーションバー
+       nav-logo の中のテキストをあなたの名前に変えてください
+  ============================================================ -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <!-- ロゴ・名前を変更してください -->
+        maho<span>'s</span> portfolio
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#about">自己紹介</a></li>
+        <li><a href="#skills">できること</a></li>
+        <li><a href="#works">実績</a></li>
+        <li><a href="#price">料金目安</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+      <!-- ハンバーガーボタン（スマホ用） -->
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- スマホ用ドロワーメニュー -->
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="#about" class="drawer-link">👤 自己紹介</a></li>
+      <li><a href="#skills" class="drawer-link">💼 できること</a></li>
+      <li><a href="#works" class="drawer-link">🏆 実績</a></li>
+      <li><a href="#price" class="drawer-link">💴 料金目安</a></li>
+      <li><a href="#contact" class="drawer-link">✉️ お問い合わせ</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ============================================================
+       🌸 ヒーローセクション
+       キャッチコピーや説明文を自由に変更してください
+  ============================================================ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <!-- キャッチコピー上の小さなテキスト -->
+      <p class="hero-catch">✦ Online Assistant ✦</p>
+
+      <!-- メインタイトル -->
+      <h1 class="hero-title">
+        あなたの仕事を、<br>
+        <em>もっとスムーズ</em>に。
+      </h1>
+
+      <!-- 説明文 -->
+      <p class="hero-desc">
+        在宅ワーク専門のアシスタントです。<br>
+        オンライン秘書・データ入力・動画編集など、<br>
+        幅広いお仕事に対応しています。まずはお気軽にご相談ください😊
+      </p>
+
+      <!-- CTAボタン -->
+      <a href="#contact" class="hero-btn">お問い合わせはこちら →</a>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       👤 自己紹介セクション
+       名前・肩書き・自己紹介文・タグを変更してください
+  ============================================================ -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">自己紹介</h2>
+      <p class="section-subtitle">About Me</p>
+
+      <div class="about-card fade-in">
+        <!-- プロフィール画像（絵文字 or <img> タグに置き換えてください） -->
+        <div class="about-avatar">🌿</div>
+
+        <div>
+          <!-- 名前 -->
+          <p class="about-name">MAHO KATSUKI</p>
+          <!-- 肩書き -->
+          <p class="about-role">フリーランス オンラインアシスタント</p>
+
+          <!-- 自己紹介文（自由に書き換えてください） -->
+          <p class="about-text">
+            はじめまして！オンラインアシスタントとして活動しています。<br>
+            現職では5年間、一般事務業務を経験。今後は在宅での働き方に転向を考えており、現在はオンライン秘書になるため勉強をしております。<br><br>
+            「丁寧・迅速・正確」をモットーに、お客様の業務効率化のお役に立てるよう取り組んでいます。
+            お仕事のご依頼やご相談はお気軽にどうぞ！
+          </p>
+
+          <!-- タグ（スキル・特徴など） -->
+          <div class="about-tags">
+            <span class="tag">事務経験5年</span>
+            <span class="tag">丁寧・迅速</span>
+            <span class="tag green">在宅専属</span>
+            <span class="tag green">レスポンス早め</span>
+            <span class="tag">Zoom対応可</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       💼 できることセクション
+       各スキルカードの icon / name / desc を変更してください
+  ============================================================ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">できること</h2>
+      <p class="section-subtitle">Skills &amp; Services</p>
+
+      <div class="skills-grid">
+
+        <!-- スキルカード 1 -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">📋</div>
+          <h3 class="skill-name">オンライン秘書</h3>
+          <p class="skill-desc">
+            スケジュール管理・メール対応・資料作成など、秘書業務全般をオンラインでサポートします。
+          </p>
+        </div>
+
+        <!-- スキルカード 2 -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">⌨️</div>
+          <h3 class="skill-name">データ入力</h3>
+          <p class="skill-desc">
+            Excelやスプレッドシートへのデータ入力・集計を正確・スピーディに対応します。
+          </p>
+        </div>
+
+        <!-- スキルカード 3 -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">📝</div>
+          <h3 class="skill-name">リスト作成</h3>
+          <p class="skill-desc">
+            企業リスト・商品リスト・情報収集など、各種リスト作成を承ります。
+          </p>
+        </div>
+
+        <!-- スキルカード 4 -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🎬</div>
+          <h3 class="skill-name">動画編集</h3>
+          <p class="skill-desc">
+            YouTube・SNS用の動画編集（カット・テロップ・BGM追加）に対応しています。
+          </p>
+        </div>
+
+        <!-- スキルカード 5 -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🎨</div>
+          <h3 class="skill-name">デザイン</h3>
+          <p class="skill-desc">
+            バナー・SNSアイコン・資料デザインなど、Canvaを使って制作します。
+          </p>
+        </div>
+
+        <!-- スキルカード 6 -->
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🏠</div>
+          <h3 class="skill-name">在宅ワーク全般</h3>
+          <p class="skill-desc">
+            上記以外にも、在宅でできるお仕事は幅広く対応可能です。まずはご相談ください。
+          </p>
+        </div>
+
+      </div><!-- /skills-grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       🏆 実績セクション
+       各実績カードを自由に書き換えてください
+  ============================================================ -->
+  <section class="section" id="works">
+    <div class="container">
+      <h2 class="section-title">実績</h2>
+      <p class="section-subtitle">Works &amp; Portfolio</p>
+
+      <div class="works-grid">
+
+        <!-- 実績カード 1 -->
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background: #fdf0e8;">📋</div>
+          <div class="work-body">
+            <p class="work-category">オンライン秘書</p>
+            <h3 class="work-title">IT企業 代表のスケジュール管理・メール対応</h3>
+            <p class="work-desc">Googleカレンダーを活用した日程調整・取引先へのメール対応を担当。</p>
+          </div>
+        </div>
+
+        <!-- 実績カード 2 -->
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background: #eef3ed;">⌨️</div>
+          <div class="work-body">
+            <p class="work-category">データ入力</p>
+            <h3 class="work-title">テナント情報 2,000件のスプレッドシート入力</h3>
+            <p class="work-desc">3日間で完了し、大変ご好評いただきました。</p>
+          </div>
+        </div>
+
+        <!-- 実績カード 3 -->
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background: #f0eef8;">📝</div>
+          <div class="work-body">
+            <p class="work-category">リスト作成</p>
+            <h3 class="work-title">求人情報リスト500件の作成</h3>
+            <p class="work-desc">指定条件に合う求人情報を調査・収集し、スプレッドシートにまとめました。</p>
+          </div>
+        </div>
+
+        <!-- 実績カード 4 -->
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background: #fdf5e8;">🎬</div>
+          <div class="work-body">
+            <p class="work-category">動画編集</p>
+            <h3 class="work-title">YouTuber用の動画編集</h3>
+            <p class="work-desc">カット・テロップ・BGMを対応。</p>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             🎨 デザイン実績カード
+             ライトボックスで作品を拡大表示できます！
+
+             【画像の追加方法】
+             1. 画像ファイル（jpg/png）を index.html と同じフォルダに入れる
+             2. data-src="画像ファイル名" を実際のファイル名に変える
+             3. data-caption="〇〇" を作品の説明に変える
+             4. 作品を増やしたいときは <div class="design-thumb clickable"> を
+                コピーして追加するだけでOK！
+        ============================================================ -->
+        <div class="work-card fade-in">
+
+          <!-- 🖼️ デザイン作品ギャラリー（クリックで拡大） -->
+          <div class="design-gallery" style="display:flex; flex-wrap:wrap; gap:6px; padding:12px; background:#ffeef2; min-height:100px;">
+
+            <!-- 作品サムネイル 1 ── data-src に画像ファイル名を入れてください -->
+            <div class="design-thumb clickable"
+                 data-src="pancake.png"
+                 data-caption="SNSバナー｜コーチング事業者様"
+                 style="
+                   width: calc(50% - 3px);
+                   aspect-ratio: 3/4;
+                   background: #f5d5de url('pancake.png') center/cover no-repeat;
+                   border-radius: 8px;
+                   display: flex;
+                   align-items: center;
+                   justify-content: center;
+                   font-size: 1.8rem;
+                   cursor: zoom-in;
+                   position: relative;
+                   overflow: hidden;
+                 ">
+              <!-- 画像がない間は絵文字を表示（設定後は不要なら消してOK） -->
+              <span class="thumb-placeholder"></span>
+            </div>
+
+            <!-- 作品サムネイル 2 -->
+            <div class="design-thumb clickable"
+                 data-src="apartment.png"
+                 data-caption="プレゼン資料｜コーチング事業者様"
+                 style="
+                   width: calc(50% - 3px);
+                   aspect-ratio: 3/4;
+                   background: #f5d5de url('apartment.png') center/cover no-repeat;
+                   border-radius: 8px;
+                   display: flex;
+                   align-items: center;
+                   justify-content: center;
+                   font-size: 1.8rem;
+                   cursor: zoom-in;
+                   position: relative;
+                   overflow: hidden;
+                 ">
+              <span class="thumb-placeholder"></span>
+            </div>
+
+            <!-- 作品サムネイル 3 -->
+            <div class="design-thumb clickable"
+                 data-src="hotel.png"
+                 data-caption="アイコンデザイン｜SNS用"
+                 style="
+                   width: calc(50% - 3px);
+                   aspect-ratio: 3/4;
+                   background: #f5d5de url('hotel.png') center/cover no-repeat;
+                   border-radius: 8px;
+                   display: flex;
+                   align-items: center;
+                   justify-content: center;
+                   font-size: 1.8rem;
+                   cursor: zoom-in;
+                   position: relative;
+                   overflow: hidden;
+                 ">
+              <span class="thumb-placeholder"></span>
+            </div>
+
+            <!-- 作品サムネイル 4 -->
+            <div class="design-thumb clickable"
+                 data-src="resort.png"
+                 data-caption="バナー広告｜キャンペーン用"
+                 style="
+                   width: calc(50% - 3px);
+                   aspect-ratio: 3/4;
+                   background: #f5d5de url('resort.png') center/cover no-repeat;
+                   border-radius: 8px;
+                   display: flex;
+                   align-items: center;
+                   justify-content: center;
+                   font-size: 1.8rem;
+                   cursor: zoom-in;
+                   position: relative;
+                   overflow: hidden;
+                 ">
+              <span class="thumb-placeholder"></span>
+            </div>
+
+          </div><!-- /design-gallery -->
+
+          <!-- サムネイルのホバーオーバーレイ（CSS で制御） -->
+          <style>
+            .design-thumb.clickable::after {
+              content: '🔍';
+              position: absolute;
+              inset: 0;
+              background: rgba(139, 111, 94, 0.52);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1.4rem;
+              opacity: 0;
+              transition: opacity 0.22s;
+              border-radius: 8px;
+            }
+            .design-thumb.clickable:hover::after { opacity: 1; }
+            .thumb-placeholder { pointer-events: none; }
+          </style>
+
+          <div class="work-body">
+            <p class="work-category">デザイン</p>
+            <h3 class="work-title">コーチング事業者 SNS用バナー・資料デザイン</h3>
+            <p class="work-desc">Canvaを使ったInstagram投稿画像・プレゼン資料の作成。ブランドイメージに合わせたデザインが好評です。</p>
+          </div>
+        </div>
+
+        <!-- 実績カード 6 -->
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background: #e8f5f0;">🏠</div>
+          <div class="work-body">
+            <p class="work-category">在宅ワーク</p>
+            <h3 class="work-title">個人事業主 様の総合サポート（月次契約）</h3>
+            <p class="work-desc">請求書作成・SNS投稿・問い合わせ対応など複数業務をまとめてお任せいただいています。</p>
+          </div>
+        </div>
+
+      </div><!-- /works-grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       💴 料金目安セクション
+       各料金カードの内容を変更してください
+  ============================================================ -->
+  <section class="section" id="price">
+    <div class="container">
+      <h2 class="section-title">料金目安</h2>
+      <p class="section-subtitle">Pricing</p>
+
+      <div class="price-grid">
+
+        <!-- 料金カード 1 -->
+        <div class="price-card fade-in">
+          <div class="price-icon">⌨️</div>
+          <p class="price-service">データ入力</p>
+          <div class="price-amount">¥2,000<small>〜/時間</small></div>
+          <p class="price-note">件数・内容により<br>お見積もりします</p>
+        </div>
+
+        <!-- 料金カード 2（おすすめ） -->
+        <div class="price-card featured fade-in">
+          <div class="price-icon">📋</div>
+          <p class="price-service">オンライン秘書<br>（月額パック）</p>
+          <div class="price-amount">¥30,000<small>〜/月</small></div>
+          <p class="price-note">週10時間〜<br>業務内容により変動</p>
+        </div>
+
+        <!-- 料金カード 3 -->
+        <div class="price-card fade-in">
+          <div class="price-icon">📝</div>
+          <p class="price-service">リスト作成</p>
+          <div class="price-amount">¥5,000<small>〜</small></div>
+          <p class="price-note">100件〜対応<br>件数・調査内容による</p>
+        </div>
+
+        <!-- 料金カード 4 -->
+        <div class="price-card fade-in">
+          <div class="price-icon">🎬</div>
+          <p class="price-service">動画編集</p>
+          <div class="price-amount">¥8,000<small>〜/本</small></div>
+          <p class="price-note">10分以内の動画<br>尺・内容により変動</p>
+        </div>
+
+        <!-- 料金カード 5 -->
+        <div class="price-card fade-in">
+          <div class="price-icon">🎨</div>
+          <p class="price-service">デザイン</p>
+          <div class="price-amount">¥3,000<small>〜/点</small></div>
+          <p class="price-note">バナー・アイコン等<br>枚数・内容により変動</p>
+        </div>
+
+      </div><!-- /price-grid -->
+
+      <!-- 料金に関する注意書き -->
+      <div class="price-notice fade-in">
+        ⚠️ 上記はあくまで目安です。依頼内容・ボリューム・納期によって変動します。
+        まずはお気軽にご相談ください。お見積もりは無料です！
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ✉️ お問い合わせセクション
+       formspree.io などと連携する場合は action 属性を設定してください
+  ============================================================ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-subtitle">Contact</p>
+
+      <div class="contact-wrap">
+        <p class="contact-intro">
+          お仕事のご依頼・ご質問・お見積もりなど、<br>
+          お気軽にメッセージをお送りください。<br>
+          <strong>通常2営業日以内</strong>にご返信いたします😊
+        </p>
+
+        <!-- お問い合わせフォーム -->
+        <!-- 実際に送信するには action="https://formspree.io/f/xxxxx" を設定してください -->
+        <form id="contactForm" action="https://formspree.io/f/mdayjnko" novalidate>
+
+          <!-- お名前 -->
+          <div class="form-group">
+            <label class="form-label" for="name">
+              お名前<span class="req">*必須</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="name"
+              name="name"
+              placeholder="山田 花子"
+              required
+            />
+          </div>
+
+          <!-- メールアドレス -->
+          <div class="form-group">
+            <label class="form-label" for="email">
+              メールアドレス<span class="req">*必須</span>
+            </label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+
+          <!-- ご依頼の種類 -->
+          <div class="form-group">
+            <label class="form-label" for="service">ご依頼の種類</label>
+            <select class="form-select" id="service" name="service">
+              <option value="">選択してください</option>
+              <option value="secretary">オンライン秘書</option>
+              <option value="data">データ入力</option>
+              <option value="list">リスト作成</option>
+              <option value="video">動画編集</option>
+              <option value="design">デザイン</option>
+              <option value="other">その他・相談</option>
+            </select>
+          </div>
+
+          <!-- お問い合わせ内容 -->
+          <div class="form-group">
+            <label class="form-label" for="message">
+              お問い合わせ内容<span class="req">*必須</span>
+            </label>
+            <textarea
+              class="form-textarea"
+              id="message"
+              name="message"
+              placeholder="ご依頼内容・ご質問をお書きください"
+              required
+            ></textarea>
+          </div>
+
+          <!-- 送信ボタン -->
+          <button type="submit" class="submit-btn">送信する ✉️</button>
+
+        </form>
+
+        <!-- 送信完了メッセージ（送信後に表示されます） -->
+        <div class="form-success" id="formSuccess">
+          ✅ お問い合わせありがとうございます！<br>
+          2営業日以内にご返信いたしますので、しばらくお待ちください。
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       🦶 フッター
+       コピーライトの名前を変更してください
+  ============================================================ -->
+  <footer class="footer">
+    <p class="footer-logo">maho's portfolio</p>
+    <!-- コピーライト（名前を変更してください） -->
+    <p>&copy; 2026 MAHO KATSUKI. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ============================================================
+       ⚙️ JavaScript（動作ロジック）
+       基本的に変更不要ですが、コメントを参考に調整できます
+  ============================================================ -->
+  <!-- ============================================================
+       🖼️ ライトボックス本体（デザイン作品の拡大表示）
+       このHTMLはそのまま残してください（JavaScriptが操作します）
+  ============================================================ -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <!-- 閉じるボタン -->
+      <button class="lightbox-close" id="lbClose" aria-label="閉じる">✕</button>
+      <!-- 前へボタン -->
+      <button class="lightbox-prev" id="lbPrev" aria-label="前の画像">‹</button>
+      <!-- 拡大画像 -->
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+      <!-- 次へボタン -->
+      <button class="lightbox-next" id="lbNext" aria-label="次の画像">›</button>
+      <!-- キャプション -->
+      <p class="lightbox-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+
+  <script>
+    // ─────────────────────────────────────────────
+    // 1. スクロールでナビに影をつける
+    // ─────────────────────────────────────────────
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // ─────────────────────────────────────────────
+    // 2. ハンバーガーメニュー（スマホ用）
+    // ─────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const drawer    = document.getElementById('drawer');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      drawer.classList.toggle('open');
+    });
+
+    // ドロワーのリンクをクリックしたら閉じる
+    document.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        drawer.classList.remove('open');
+      });
+    });
+
+    // ─────────────────────────────────────────────
+    // 3. スクロールアニメーション（フェードイン）
+    // ─────────────────────────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // 少し遅延をつけて順番にフェードイン
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ─────────────────────────────────────────────
+    // 4. お問い合わせフォーム（デモ用の送信処理）
+    //
+    //    ⚠️ 実際にメールを送る場合は、以下のいずれかを選択：
+    //    A) Formspree (https://formspree.io) を利用
+    //       → <form> の action 属性に Formspree の URL を設定
+    //    B) Netlify Forms などのホスティングサービスを利用
+    // ─────────────────────────────────────────────
+    const contactForm  = document.getElementById('contactForm');
+    const formSuccess  = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // 必須項目チェック
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('お名前・メールアドレス・お問い合わせ内容は必須です。');
+        return;
+      }
+
+      // ─ ここを Fetch に変えると Formspree 等に実際に送信できます ─
+      // fetch('https://formspree.io/f/XXXXXXX', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ name, email, message })
+      // })
+
+      // デモ: フォームを隠して完了メッセージを表示
+      contactForm.style.display  = 'none';
+      formSuccess.classList.add('show');
+
+      // ページをフォーム上部へスクロール
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // ─────────────────────────────────────────────
+    // 5. 🖼️ ライトボックス（デザイン作品の拡大表示）
+    //    基本的に変更不要です
+    // ─────────────────────────────────────────────
+    const lightbox  = document.getElementById('lightbox');
+    const lbImg     = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbClose   = document.getElementById('lbClose');
+    const lbPrev    = document.getElementById('lbPrev');
+    const lbNext    = document.getElementById('lbNext');
+
+    // デザインサムネイル一覧を取得
+    let thumbs   = [];   // クリック可能なサムネイル要素の配列
+    let lbIndex  = 0;    // 現在表示中のインデックス
+
+    // ライトボックスを開く
+    function openLightbox(index) {
+      lbIndex = index;
+      const thumb = thumbs[lbIndex];
+      const src     = thumb.dataset.src;
+      const caption = thumb.dataset.caption || '';
+
+      lbImg.src       = src;
+      lbImg.alt       = caption;
+      lbCaption.textContent = caption;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden'; // 背景スクロールを止める
+
+      // 画像が1枚のみなら前後ボタンを隠す
+      lbPrev.style.display = thumbs.length > 1 ? '' : 'none';
+      lbNext.style.display = thumbs.length > 1 ? '' : 'none';
+    }
+
+    // ライトボックスを閉じる
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      // 少し待ってから src をリセット（チラつき防止）
+      setTimeout(() => { lbImg.src = ''; }, 300);
+    }
+
+    // 前の画像へ
+    function prevImage() {
+      lbIndex = (lbIndex - 1 + thumbs.length) % thumbs.length;
+      openLightbox(lbIndex);
+    }
+
+    // 次の画像へ
+    function nextImage() {
+      lbIndex = (lbIndex + 1) % thumbs.length;
+      openLightbox(lbIndex);
+    }
+
+    // サムネイルにクリックイベントを設定する関数
+    // ページ読み込み後に呼び出します
+    function initLightbox() {
+      thumbs = Array.from(document.querySelectorAll('.design-thumb.clickable'));
+      thumbs.forEach((thumb, i) => {
+        thumb.addEventListener('click', () => openLightbox(i));
+      });
+    }
+
+    // ボタンのイベント
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click',  prevImage);
+    lbNext.addEventListener('click',  nextImage);
+
+    // オーバーレイ（画像の外）をクリックしたら閉じる
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // キーボード操作（← → Esc）
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft')  prevImage();
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'Escape')     closeLightbox();
+    });
+
+    // 初期化
+    initLightbox();
+
+  </script>
+
+</body>
+</html>
